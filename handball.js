@@ -93,7 +93,7 @@
       id: 'hot_streak',
       name: 'Alley streak',
       hint: 'Reach a 6-shot rally without missing',
-      unlock: 'Shipped a minimalist Android phone app (2,000+ Play Store installs, 4.6/5).'
+      unlock: 'Shipped a minimalist Android phone app (2,000+ Play Store installs, 4.8/5).'
     },
     {
       id: 'first_point',

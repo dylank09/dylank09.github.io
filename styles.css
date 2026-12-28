@@ -603,11 +603,13 @@ main p { text-wrap: pretty; }
   background: var(--bg-subtle);
 }
 .build-copy { padding: clamp(28px, 4.6vw, 60px); padding-right: 0; }
+.build-dialed p + p { margin-top: 12px; }
 .build-copy .btn { margin-top: 24px; }
 
 .phones {
   position: relative;
-  height: clamp(440px, 48vw, 560px);
+  align-self: stretch;
+  min-height: clamp(440px, 48vw, 560px);
 }
 .phones img {
   position: absolute;
@@ -687,7 +689,7 @@ main p { text-wrap: pretty; }
   .case { gap: 20px; }
   .build-copy { padding: 30px 26px 0; }
   .build-tracker .build-copy { padding: 0 26px 34px; }
-  .phones { height: 430px; }
+  .phones { min-height: 430px; }
   .phones img { width: 180px; }
   .phones img:nth-child(1) { left: -8%; }
   .phones img:nth-child(3) { right: -8%; }

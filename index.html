@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dylan Kearney | Software Engineer</title>
+  <meta name="description" content="Dylan Kearney is a software engineer in Sydney. Technical lead for BECS Direct Debit at Adyen, previously AWS CloudWatch SDE2." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dylan Kearney | Software Engineer" />
+  <meta property="og:description" content="Software engineer in Sydney. Technical lead for BECS Direct Debit at Adyen, previously AWS CloudWatch Tier-0 metric datastores (70M+ TPS, >$2M/yr CPU savings)." />
+  <link rel="canonical" href="https://dylank09.github.io/" />
+  <meta property="og:url" content="https://dylank09.github.io/" />
+  <meta property="og:image" content="https://dylank09.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Dylan Kearney | Software Engineer in Sydney, Adyen (ex-AWS CloudWatch)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dylan Kearney | Software Engineer" />
+  <meta name="twitter:description" content="Software engineer in Sydney. Technical lead for BECS Direct Debit at Adyen, previously AWS CloudWatch Tier-0 metric datastores (70M+ TPS, >$2M/yr CPU savings)." />
+  <meta name="twitter:image" content="https://dylank09.github.io/assets/og-card.png" />
+  <link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23f7f6f2'/%3E%3Cg transform='translate(-4,0)'%3E%3Crect x='65' y='111' width='60' height='78' rx='30' fill='none' stroke='%23111318' stroke-width='24'/%3E%3Crect x='112' y='48' width='26' height='154' rx='5' fill='%23111318'/%3E%3Cpath d='M176 99L198 99Q204 99 201 104L173 150L202 197Q205 202 199 202L177 202Q173 202 171 198L147 154Q145 150 147 146L171 103Q173 99 176 99Z' fill='%230369a1'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" id="brandLink" href="#top">
+        <span class="brand-mark" id="brandMark" aria-hidden="true">
+          <svg viewBox="0 0 256 256" width="22" height="22">
+            <g transform="translate(-4, 0)">
+              <rect x="65" y="111" width="60" height="78" rx="30" fill="none" stroke="currentColor" stroke-width="26" />
+              <rect x="112" y="48" width="27" height="154" rx="5" fill="currentColor" />
+              <path class="brand-mark-accent" d="M 176 99 L 198 99 Q 204 99 201 104 L 173 150 L 202 197 Q 205 202 199 202 L 177 202 Q 173 202 171 198 L 147 154 Q 145 150 147 146 L 171 103 Q 173 99 176 99 Z" />
+            </g>
+          </svg>
+        </span>
+        <span>Dylan Kearney</span>
+        <span class="clock-meta" id="sydClock">SYD</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Overview</a>
+        <a href="#scale">Scale</a>
+        <a href="#projects">Projects</a>
+        <a href="#timeline">Career</a>
+        <a href="#handball">Handball</a>
+        <a href="#about">Map &amp; About</a>
+      </nav>
+      <div class="controls">
+        <a class="icon-btn topbar-cv" href="./CV-Dylan-Kearney.pdf" target="_blank" rel="noopener">CV &nearr;</a>
+        <button class="icon-btn" id="cmdBtn" type="button">Jump <span class="kbd">⌘K</span></button>
+        <button class="theme-switch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Toggle light and dark theme">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-stars">
+              <span class="star s1"></span>
+              <span class="star s2"></span>
+              <span class="star s3"></span>
+            </span>
+            <span class="theme-thumb">
+              <svg class="sun-moon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <mask id="moonMask">
+                  <rect x="0" y="0" width="24" height="24" fill="white" />
+                  <circle class="moon-cutout" cx="24" cy="4" r="7" fill="black" />
+                </mask>
+                <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#moonMask)" />
+                <g class="sun-rays">
+                  <line x1="12" y1="2" x2="12" y2="4.2" />
+                  <line x1="12" y1="19.8" x2="12" y2="22" />
+                  <line x1="2" y1="12" x2="4.2" y2="12" />
+                  <line x1="19.8" y1="12" x2="22" y2="12" />
+                  <line x1="4.9" y1="4.9" x2="6.5" y2="6.5" />
+                  <line x1="17.5" y1="17.5" x2="19.1" y2="19.1" />
+                  <line x1="19.1" y1="4.9" x2="17.5" y2="6.5" />
+                  <line x1="6.5" y1="17.5" x2="4.9" y2="19.1" />
+                </g>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+
+  <aside class="chapter-rail" id="chapterRail" aria-label="Page chapters">
+    <a class="chapter-link active" href="#work" data-chapter="work"><span class="ch-num">01</span><span class="ch-lbl">Overview</span></a>
+    <a class="chapter-link" href="#scale" data-chapter="scale"><span class="ch-num">02</span><span class="ch-lbl">Scale</span></a>
+    <a class="chapter-link" href="#projects" data-chapter="projects"><span class="ch-num">03</span><span class="ch-lbl">Projects</span></a>
+    <a class="chapter-link" href="#timeline" data-chapter="timeline"><span class="ch-num">04</span><span class="ch-lbl">Career</span></a>
+    <a class="chapter-link" href="#handball" data-chapter="handball"><span class="ch-num">05</span><span class="ch-lbl">Handball</span></a>
+    <a class="chapter-link" href="#about" data-chapter="about"><span class="ch-num">06</span><span class="ch-lbl">Map</span></a>
+  </aside>
+
+  <section class="hero-stage" id="top" aria-labelledby="heroName">
+    <div class="hero-center">
+      <div class="sculpture">
+        <canvas id="horizon" aria-hidden="true"></canvas>
+        <canvas id="knot" aria-label="Rotating trefoil knot. Drag or use the arrow keys to turn." tabindex="0"></canvas>
+        <button type="button" id="spin" aria-label="Pause rotation" hidden></button>
+      </div>
+      <div class="intro">
+        <h1 id="heroName">Dylan Kearney</h1>
+        <p class="hero-role">Software Engineer at Adyen</p>
+        <p class="hero-history">Sydney, Australia &nbsp;&middot;&nbsp; Previously AWS CloudWatch</p>
+        <div class="hero-links">
+          <a href="#work">View work &darr;</a>
+          <a href="#play">Play handball &searr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="work" class="reveal">
+      <div class="overview-head">
+        <div class="eyebrow">01 · The short version</div>
+        <h2 class="overview-title">I cut $2M+/yr off AWS CloudWatch, shipped Australian BECS in half the time, and build the AI tooling my team ships with.</h2>
+      </div>
+
+      <div class="intro-grid">
+        <p class="intro-lead">
+          I own problems end to end: design docs, code, infrastructure, oncall, and the commercial calls that decide what gets built. <span>Right now I lead Adyen's BECS Direct Debit build in Sydney. Before that I spent 3.5 years on AWS CloudWatch Tier-0 datastores (promoted ahead of cycle).</span>
+        </p>
+        <div class="intro-actions" aria-label="Quick links">
+          <a class="btn btn-primary" href="./CV-Dylan-Kearney.pdf" target="_blank" rel="noopener">CV (PDF) &nearr;</a>
+          <button class="btn btn-ghost" id="copyEmail" type="button">dylank09@gmail.com</button>
+          <a class="btn btn-ghost" href="https://github.com/dylank09" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/dylankcs" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+        </div>
+      </div>
+
+      <div class="stack-strip" aria-label="Core technologies">
+        <span class="stack-label">Stack</span>
+        <div class="stack-chips">
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">Spring</span>
+          <span class="chip">AWS (S3, IAM, CloudFormation)</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">React &amp; React Native</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Agentic AI workflows</span>
+        </div>
+      </div>
+
+      <div class="impact-strip" aria-label="Career highlights">
+        <article class="impact-card">
+          <div class="impact-kicker">AWS scale</div>
+          <h3>70M+ TPS &amp; &gt;100PB/day</h3>
+          <p>Cut core service CPU 30% (&gt;$2M/yr saved), rebuilt host replacement across 35k+ hosts (-60% high-sev tickets), and shipped &gt;100PB/day Encryption in Transit.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-kicker">Adyen product &amp; delivery</div>
+          <h3>Half the build time</h3>
+          <p>Took BECS Direct Debit (AU) from design doc to live pilot in ~7 months, advising Product on regulation and commercial billing flows. Earlier took over PayTo, finishing the pilot and readying it for GA.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-kicker">Team multiplier</div>
+          <h3>Mentoring, docs &amp; agile</h3>
+          <p>Mentored 3 engineers at AWS, acted as the team's doc gatekeeper upleveling technical docs, and ran Scrum for 18 months (-30% meeting time, iterative process fixes).</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-kicker">AI leverage</div>
+          <h3>Agentic workflows</h3>
+          <p>Shipped agentic AI workflows at Adyen (payment acceptance-test runner, distributed security auditing across payment methods) and Herdl, a 17-module Rust GPUI macOS workspace.</p>
+        </article>
+      </div>
+
+      <div class="telemetry-shell" aria-label="Key career numbers">
+        <div class="telemetry-grid">
+          <button class="metric-cell active" type="button" data-idx="0">
+            <div class="metric-val">70M+ TPS</div>
+            <div class="metric-lbl">CloudWatch services</div>
+          </button>
+          <button class="metric-cell" type="button" data-idx="1">
+            <div class="metric-val">1.3Q / day</div>
+            <div class="metric-lbl">Datapoints handled</div>
+          </button>
+          <button class="metric-cell" type="button" data-idx="2">
+            <div class="metric-val">&gt;100PB / day</div>
+            <div class="metric-lbl">Encrypted in transit</div>
+          </button>
+          <button class="metric-cell" type="button" data-idx="3">
+            <div class="metric-val">35k+ hosts</div>
+            <div class="metric-lbl">Stateful fleet</div>
+          </button>
+          <button class="metric-cell" type="button" data-idx="4">
+            <div class="metric-val">&gt;$2M / yr</div>
+            <div class="metric-lbl">Fleet CPU savings</div>
+          </button>
+          <button class="metric-cell" type="button" data-idx="5">
+            <div class="metric-val">~7 mo</div>
+            <div class="metric-lbl">BECS to live pilot</div>
+          </button>
+        </div>
+        <div class="telemetry-readout">
+          <div class="readout-text" id="readoutText"></div>
+          <span class="readout-tag" id="readoutTag"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="scale" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 · Systems, product calls &amp; trade-offs</div>
+          <h2>Selected engineering work</h2>
+        </div>
+        <p class="section-note">Production backend and payments work rarely has screenshots. Pick a system below to inspect the constraints, product and technical trade-offs, and measured outcome.</p>
+      </div>
+
+      <div class="scale-card">
+        <div class="scale-tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-scale="becs">Adyen BECS &amp; PayTo</button>
+          <button class="tab-btn" type="button" data-scale="cpu">Hot-tier CPU (-30%)</button>
+          <button class="tab-btn" type="button" data-scale="fleet">35k+ host replacement</button>
+          <button class="tab-btn" type="button" data-scale="eit">Security &amp; &gt;100PB/day Encryption</button>
+          <button class="tab-btn" type="button" data-scale="leadership">Mentoring, docs &amp; agile</button>
+        </div>
+        <div class="scale-body">
+          <div class="scale-spec">
+            <div class="spec-head">
+              <span id="specLabel"></span>
+              <span class="spec-badge" id="specBadge"></span>
+            </div>
+            <div class="spec-rows" id="specRows"></div>
+          </div>
+          <div class="scale-copy">
+            <div class="scale-company" id="scaleCompany"></div>
+            <h3 id="scaleTitle"></h3>
+            <p id="scaleDesc"></p>
+            <div class="chip-row" id="scaleChips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">03 · Projects &amp; AI tooling</div>
+          <h2>Things I have built</h2>
+        </div>
+        <p class="section-note">Click any project for the full breakdown, architecture details, and links.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-project="dumbphone" tabindex="0">
+          <div class="project-media">
+            <span class="media-badge">Android · Google Play</span>
+            <div class="phone-preview" aria-hidden="true">
+              <div>
+                <div style="font-size:9px;color:#64748b;">DIALED · SYD</div>
+                <div style="font-size:20px;font-weight:500;">09:41</div>
+              </div>
+              <div style="display:grid;gap:5px;font-size:10.5px;color:#94a3b8;">
+                <span style="color:#f8fafc;">&gt; Phone</span>
+                <span>Messages</span>
+                <span>Maps</span>
+                <span>Calendar</span>
+              </div>
+              <div style="font-size:9px;color:#34d399;border-top:1px solid #1f2937;padding-top:6px;">4.6/5 · ~2,000 installs</div>
+            </div>
+            <span class="open-pill">Inspect &rarr;</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>Dialed · Minimalist Android phone</h3>
+              <span class="project-stat">~2,000 installs · 4.6/5</span>
+            </div>
+            <p>Designed, built, and shipped Dialed, a distraction-free minimalist launcher on Google Play growing ~100% per month at a 4.6/5 rating, one of two Android apps I've built alongside a personal tracker app.</p>
+            <div class="project-foot">
+              <div class="chip-row">
+                <span class="chip">Android</span>
+                <span class="chip">Play Store</span>
+                <span class="chip">Solo build</span>
+              </div>
+              <a class="project-ext-link" href="https://play.google.com/store/apps/details?id=com.dkmedia.dialed" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project="herdr" tabindex="0">
+          <div class="project-media">
+            <span class="media-badge">macOS · Rust GPUI</span>
+            <div class="term-preview" aria-hidden="true">
+              <div style="padding:7px 10px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;color:#64748b;font-size:10px;">
+                <span>herdl · 17 rust gpui modules</span>
+                <span style="color:#34d399;">worktrees</span>
+              </div>
+              <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;">
+                <div style="padding:11px;border-right:1px solid rgba(255,255,255,0.08);display:grid;gap:5px;align-content:start;">
+                  <span style="color:#38bdf8;">open sessions</span>
+                  <span>parallel agents</span>
+                  <span style="color:#64748b;">MR review inbox</span>
+                </div>
+                <div style="padding:11px;display:grid;gap:5px;align-content:start;">
+                  <span style="color:#38bdf8;">code &amp; diffs</span>
+                  <span>F12 · Cmd+Shift+F</span>
+                  <span style="color:#64748b;">safe disk save</span>
+                </div>
+              </div>
+            </div>
+            <span class="open-pill">Inspect &rarr;</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>Herdl</h3>
+              <span class="project-stat">17 native modules</span>
+            </div>
+            <p>Personal macOS multi-agent desktop workspace built as 17 native Rust GPU-rendered (GPUI) modules: parallel agent git worktrees, split code &amp; diff editor with overwrite-safe saves, fuzzy symbol search, MR review inbox with one-click read-only AI review, Docker health, and auto keep-awake.</p>
+            <div class="chip-row">
+              <span class="chip">Rust / GPUI</span>
+              <span class="chip">Git worktrees</span>
+              <span class="chip">Coding agents</span>
+              <span class="chip">macOS</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project="agentic" tabindex="0">
+          <div class="project-media">
+            <span class="media-badge">Adyen · Internal</span>
+            <div class="diagram-preview" aria-hidden="true">
+              <div class="diag-box"><strong>Acceptance</strong><span>Test runner</span></div>
+              <div class="diag-box"><strong>Security</strong><span>Method audits</span></div>
+              <div class="diag-box"><strong>Skills</strong><span>Team workflows</span></div>
+            </div>
+            <span class="open-pill">Inspect &rarr;</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>Agentic AI dev workflows</h3>
+              <span class="project-stat">Adopted cross-team</span>
+            </div>
+            <p>Designed and shipped production agentic AI workflows at Adyen: an automated payment acceptance-test runner, a structured security-auditing workflow split across colleagues per payment method, and reusable team skills &amp; review loops.</p>
+            <div class="chip-row">
+              <span class="chip">Acceptance runner</span>
+              <span class="chip">Security audits</span>
+              <span class="chip">Agent skills</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project="freelance" tabindex="0">
+          <div class="project-media">
+            <span class="media-badge">Upwork · 2021 - 2022</span>
+            <div class="diagram-preview" aria-hidden="true">
+              <div class="diag-box"><strong>Barcode app</strong><span>React Native</span></div>
+              <div class="diag-box"><strong>JSON to PDF</strong><span>Node.js</span></div>
+              <div class="diag-box"><strong>Packing ops</strong><span>Automation</span></div>
+            </div>
+            <span class="open-pill">Inspect &rarr;</span>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>Client automations &amp; apps</h3>
+              <span class="project-stat">Freelance</span>
+            </div>
+            <p>Built automations and apps directly for clients: a jewellery retailer, a shipping logistics firm, and an accounting revision tutor.</p>
+            <div class="chip-row">
+              <span class="chip">React Native</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">PostgreSQL</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 · Career</div>
+          <h2>Timeline</h2>
+        </div>
+        <p class="section-note">Click any role to expand the details.</p>
+      </div>
+
+      <div class="timeline" id="careerTimeline">
+        <span class="timeline-spine-fill" id="timelineSpineFill" aria-hidden="true"></span>
+        <div class="tl-item open">
+          <span class="tl-dot"></span>
+          <button class="tl-trigger" type="button">
+            <span class="tl-date">Jan 2026 - Present</span>
+            <div>
+              <div class="tl-role">Software Engineer · Technical Lead (BECS)</div>
+              <div class="tl-org">Adyen · Sydney, Australia</div>
+            </div>
+            <span class="tl-chevron">&rsaquo;</span>
+          </button>
+          <div class="tl-panel"><div class="tl-panel-inner"><div class="tl-content">
+            <ul>
+              <li><strong>Technical lead for BECS Direct Debit (Australia)</strong>: took it from design doc to live pilot in <span class="tl-hl">~7 months, half the delivery time</span> of the comparable PayTo build. Brought regulatory requirements into product discussions early and worked directly with commercial teams on how merchant billing engines operate to shape payment flows.</li>
+              <li><strong>Took over PayTo</strong>, finishing the pilot across <span class="tl-hl">10 merchants</span> and <span class="tl-hl">readying it for general availability</span> at Adyen, onboarding merchants alongside commercial teams and shaping it around recurring billing and direct debit use cases.</li>
+              <li>Defined <strong>Adyen's standard for shopper validation</strong> across payment methods (a problem the team had not owned before), challenging where validation should live in the customer flow and whether it earned its UX cost before getting the design <span class="tl-hl">adopted by stakeholders across Europe and APAC</span>.</li>
+              <li>Designed and shipped <strong>agentic AI development workflows</strong> (automated payment acceptance-test runner, structured security auditing scoped and split across colleagues per payment method, and reusable team skills), now being <span class="tl-hl">picked up beyond my own team</span>.</li>
+              <li>Designed <strong>Direct Debit Request (DDR) archiving</strong> for <span class="tl-hl">7+ year retention</span>, isolating archival schemas so future system changes stay backward- and forward-compatible.</li>
+            </ul>
+          </div></div></div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <button class="tl-trigger" type="button">
+            <span class="tl-date">Dec 2023 - Dec 2025</span>
+            <div>
+              <div class="tl-role">Software Development Engineer 2</div>
+              <div class="tl-org">AWS CloudWatch · Dublin · Promoted ahead of cycle</div>
+            </div>
+            <span class="tl-chevron">&rsaquo;</span>
+          </button>
+          <div class="tl-panel"><div class="tl-panel-inner"><div class="tl-content">
+            <ul>
+              <li>Led migration to <strong>modernised credentials delivery</strong> across seven microservices, delivered on deadline with <span class="tl-hl">zero service impact</span>.</li>
+              <li>Designed and delivered <strong>Encryption in Transit (EiT)</strong> for a stateful microservice aggregating <span class="tl-hl">&gt;100PB of data per day</span>; design passed security review.</li>
+              <li>Cut high-severity tickets <span class="tl-hl">60%</span> by rebuilding the <strong>host-replacement system</strong> for a stateful fleet of <span class="tl-hl">35k+ hosts</span>.</li>
+              <li>Drove the investigation after a networking event duplicated <strong>20% of a region's metric data</strong>; prevention design <span class="tl-hl">approved by Senior and Principal Engineers</span>.</li>
+              <li>Designed and delivered <strong>automated detection of security vulnerabilities</strong> (authn, authz, EiT) across a microservice.</li>
+              <li><strong>Mentored three engineers</strong> at AWS, onboarded a mid-level engineer, and trained a teammate to take over the Scrum Master role.</li>
+              <li>Served as the team's <strong>design-doc gatekeeper</strong>, reviewing and upleveling technical documents before wider engineering review.</li>
+              <li>Designed and scoped a <strong>new native AWS service</strong> for autonomous testing of a brand-new AWS product; <span class="tl-hl">drove implementation through other engineers</span>.</li>
+            </ul>
+          </div></div></div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <button class="tl-trigger" type="button">
+            <span class="tl-date">Aug 2022 - Dec 2023</span>
+            <div>
+              <div class="tl-role">Software Development Engineer 1</div>
+              <div class="tl-org">AWS CloudWatch · Dublin · Metric Datastores</div>
+            </div>
+            <span class="tl-chevron">&rsaquo;</span>
+          </button>
+          <div class="tl-panel"><div class="tl-panel-inner"><div class="tl-content">
+            <ul>
+              <li>Built and operated <strong>Tier-0 fault-tolerant distributed systems</strong> handling <span class="tl-hl">70M+ TPS</span> and <span class="tl-hl">1.3 quadrillion datapoints a day</span>, including a zero-dependency service holding hot metric data in memory at <span class="tl-hl">sub-5ms p99</span> get latency.</li>
+              <li>Cut average CPU usage <span class="tl-hl">30%</span> on a core service through low-level thread-contention analysis, saving <span class="tl-hl">over $2M annually</span> in fleet costs.</li>
+              <li>Rolled out <strong>authentication and authorization</strong> across our microservices while holding latency and fail-over guarantees.</li>
+              <li>Served as <strong>Scrum Master for 18 months</strong>, cutting Agile meeting time <span class="tl-hl">30%</span> by tightening ceremonies, moving updates async, running recurring learning-sharing sessions, and iteratively improving team processes.</li>
+              <li>Handled years of high-severity oncall and earned <span class="tl-hl">early promotion to SDE2</span> ahead of the standard cycle.</li>
+            </ul>
+          </div></div></div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <button class="tl-trigger" type="button">
+            <span class="tl-date">Mar 2021 - Aug 2022</span>
+            <div>
+              <div class="tl-role">Freelance Software Developer</div>
+              <div class="tl-org">Upwork</div>
+            </div>
+            <span class="tl-chevron">&rsaquo;</span>
+          </button>
+          <div class="tl-panel"><div class="tl-panel-inner"><div class="tl-content">
+            <ul>
+              <li>Built <strong>automations and apps directly for clients</strong>: order-packing and shipping automation for a jewellery retailer, work for a shipping logistics firm, and tools for an accounting revision tutor.</li>
+              <li>Shipped a <span class="tl-hl">Node.js JSON-to-PDF</span> email service and a <span class="tl-hl">React Native</span> app for looking up barcoded products in a Postgres database.</li>
+            </ul>
+          </div></div></div>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <button class="tl-trigger" type="button">
+            <span class="tl-date">2018 - 2022</span>
+            <div>
+              <div class="tl-role">BSc Computer Systems · First Class Honours (1.1)</div>
+              <div class="tl-org">University of Limerick · 3.92/4.0 GPA equiv. (Q.C.A)</div>
+            </div>
+            <span class="tl-chevron">&rsaquo;</span>
+          </button>
+          <div class="tl-panel"><div class="tl-panel-inner"><div class="tl-content">
+            <ul>
+              <li>Graduated with <span class="tl-hl">First Class Honours (1.1)</span>, <span class="tl-hl">Q.C.A 3.92/4</span>.</li>
+              <li><strong>Published author</strong>: <a class="inline-link" href="https://www.researchgate.net/publication/366235176_mHealth_use_in_healthcare_facilities_a_review_under_the_People-Policy-Technology_PPT_framework" target="_blank" rel="noopener">"mHealth use in healthcare facilities: raising awareness in data protection, privacy and safety" (HealthInf 2022) &nearr;</a>.</li>
+            </ul>
+          </div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="handball" class="reveal">
+      <div class="section-head" style="margin-bottom:16px;">
+        <div>
+          <div class="eyebrow">05 · Interactive 40x20 alley</div>
+          <h2>GAA handball</h2>
+        </div>
+      </div>
+
+      <div class="hb-intro-row">
+        <div class="hb-about">
+          <p class="hb-personal">
+            I played GAA handball for over ten years, represented Cork across several seasons, and served as treasurer for the University of Limerick handball society for two years. The glove in the alley is modelled on the colours of my home club and village, Ballydesmond.
+          </p>
+          <p>Think squash without rackets. Hit the front wall and return the ball before its second bounce.</p>
+          <div class="hb-links">
+            <a href="https://www.youtube.com/watch?v=yEHwXlbQdAU" target="_blank" rel="noopener">Intro to GAA Handball (YouTube) &nearr;</a>
+            <a href="https://www.youtube.com/watch?v=DwkIO4GnDgQ" target="_blank" rel="noopener">2024 All-Ireland 40x20 Final &nearr;</a>
+          </div>
+        </div>
+        <details class="hb-tutorial">
+          <summary class="hb-controls-head">
+            <span class="hb-controls-label">Shot guide</span>
+            <span class="hb-controls-progress" id="hbDrillProgress">0 / 4 mastered</span>
+          </summary>
+          <div class="hb-controls-grid" id="hbControlsGrid">
+            <button class="hb-ctrl-card active" type="button" data-drill="return">
+              <div class="hb-ctrl-top">
+                <span class="hb-ctrl-key">Move</span>
+                <span class="hb-ctrl-dot" aria-hidden="true"></span>
+              </div>
+              <div class="hb-ctrl-title">Return &amp; rally</div>
+              <div class="hb-ctrl-hint">Track the ring · back wall is live</div>
+            </button>
+            <button class="hb-ctrl-card" type="button" data-drill="low_kill">
+              <div class="hb-ctrl-top">
+                <span class="hb-ctrl-key">Click</span>
+                <span class="hb-ctrl-dot" aria-hidden="true"></span>
+              </div>
+              <div class="hb-ctrl-title">Power &amp; low kill</div>
+              <div class="hb-ctrl-hint">Click on contact for power / kill</div>
+            </button>
+            <button class="hb-ctrl-card" type="button" data-drill="side_bank">
+              <div class="hb-ctrl-top">
+                <span class="hb-ctrl-key">Swipe &larr;&rarr;</span>
+                <span class="hb-ctrl-dot" aria-hidden="true"></span>
+              </div>
+              <div class="hb-ctrl-title">Side-wall bank</div>
+              <div class="hb-ctrl-hint">Whip left/right through contact</div>
+            </button>
+            <button class="hb-ctrl-card" type="button" data-drill="roof_shot">
+              <div class="hb-ctrl-top">
+                <span class="hb-ctrl-key">Flick &uarr;</span>
+                <span class="hb-ctrl-dot" aria-hidden="true"></span>
+              </div>
+              <div class="hb-ctrl-title">Roof shot</div>
+              <div class="hb-ctrl-hint">Scoop up or strike in top third</div>
+            </button>
+          </div>
+        </details>
+      </div>
+
+      <div class="alley-shell" id="play">
+        <div class="alley-bar">
+          <div class="alley-stats">
+            <div class="hb-mode-switch" role="tablist" aria-label="Handball game mode">
+              <button class="hb-mode-btn active" id="hbModePractice" type="button" role="tab" aria-selected="true">Practice</button>
+              <button class="hb-mode-btn" id="hbModeMatch" type="button" role="tab" aria-selected="false">vs. AI</button>
+              <button class="hb-mode-btn" id="hbModeTargets" type="button" role="tab" aria-selected="false">Targets · 30s</button>
+            </div>
+            <span class="alley-pill" id="hbScorePill" hidden><strong id="hbScore">YOU 0 - 0 AI</strong></span>
+            <span class="alley-pill">Rally: <strong id="hbRally">0</strong> <span style="opacity:0.6;">(Best <span id="hbBest">0</span>)</span></span>
+          </div>
+          <div class="alley-actions">
+            <button class="icon-btn" id="hbSound" type="button">Sound: On</button>
+            <button class="icon-btn" id="hbReset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="alley-stage">
+          <canvas id="handballCanvas" aria-label="Playable 3D perspective GAA Handball alley"></canvas>
+          <div id="hbTargetHud" hidden>
+            <span id="hbTime">30s</span>
+            <strong id="hbPoints">0 pts</strong>
+            <span id="hbRecord">Best 0</span>
+          </div>
+
+          <div class="hb-drill-bar" id="hbDrillBar" hidden>
+            <span class="hb-drill-step" id="hbDrillStep">DRILL 1/4</span>
+            <span class="hb-drill-text" id="hbDrillText">Move your glove to the target ring to return</span>
+            <button class="hb-drill-skip" id="hbDrillSkip" type="button">Skip tips</button>
+          </div>
+
+          <div class="alley-overlay" id="hbOverlay">
+            <div class="alley-prompt">
+              <p id="hbStartCopy">Move your glove to the ring to return the ball.</p>
+              <button class="btn btn-primary" id="hbStartBtn" type="button">Serve ball</button>
+            </div>
+          </div>
+
+          <div class="alley-win" id="hbChallengeModal" hidden>
+            <div class="alley-prompt">
+              <div class="alley-kicker">Warmup complete</div>
+              <h3>Want a real game?</h3>
+              <p>You have the shots dialed in. Step into a first-to-5 40x20 match against an AI opponent and try to beat them with kills and angles.</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
+                <button class="btn btn-primary" id="hbAcceptMatch" type="button">Play vs. AI (First to 5)</button>
+                <button class="btn btn-ghost" id="hbKeepPractice" type="button">Keep practicing</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="alley-win" id="hbWin" hidden>
+            <div class="alley-prompt">
+              <div class="alley-kicker" id="hbWinKicker" style="color:var(--emerald);">Match complete</div>
+              <h3 id="hbWinTitle">You won the match.</h3>
+              <p id="hbWinStats"></p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
+                <button class="btn btn-primary" id="hbPlayAgain" type="button">Rematch</button>
+                <button class="btn btn-ghost" id="hbBackPractice" type="button">Back to practice</button>
+                <a class="btn btn-ghost" href="mailto:dylank09@gmail.com">Email Dylan</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alley-caption">
+          <span id="hbStatus">Click court to serve</span>
+        </div>
+        <details class="hb-ach-panel">
+          <summary class="hb-ach-head">
+            <span class="hb-ach-title">Achievements</span>
+            <span class="hb-ach-sub" id="hbAchSummary">Pull off real shots to unlock milestones</span>
+          </summary>
+          <div class="hb-ach-grid" id="hbAchGrid"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">06 · Storytelling map &amp; about me</div>
+          <h2>From Ballydesmond to Sydney</h2>
+        </div>
+        <p class="section-note">Scroll through the chapters to move the map across Ireland, fly to Australia, and land in Sydney.</p>
+      </div>
+
+      <div class="scrolly-map" id="scrollyMap">
+        <!-- Sticky interactive map viewport -->
+        <div class="scrolly-stage-col">
+          <div class="scrolly-stage">
+            <canvas id="storyMapCanvas" aria-label="Scroll-driven interactive map from Ballydesmond to Sydney"></canvas>
+
+            <div class="map-hud-top">
+              <div class="map-hud-pill">
+                <span class="status-dot"></span>
+                <strong id="mapHudPlace">Ballydesmond, Co. Cork</strong>
+              </div>
+              <div class="map-hud-pill map-hud-coords" id="mapHudCoords">52.1778° N, 9.2422° W</div>
+            </div>
+
+            <div class="map-hud-bottom">
+              <div class="map-jump-pills" role="navigation" aria-label="Jump to map chapter">
+                <button class="map-jump active" type="button" data-step="0">Ballydesmond</button>
+                <button class="map-jump" type="button" data-step="1">Cork</button>
+                <button class="map-jump" type="button" data-step="2">UL</button>
+                <button class="map-jump" type="button" data-step="3">Dublin</button>
+                <button class="map-jump" type="button" data-step="4">Sydney</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrolling editorial story chapters -->
+        <div class="scrolly-chapters" id="scrollyChapters">
+          <article class="story-card active" data-step="0">
+            <div class="story-card-photo">
+              <img src="./assets/locations/ballydesmond.jpg" alt="Main street in Ballydesmond, Co. Cork" loading="lazy" />
+              <span class="photo-credit">Nigel Cox · CC BY-SA 2.0</span>
+            </div>
+            <div class="story-card-body">
+              <div class="story-kicker">01 · Home</div>
+              <h3>Ballydesmond, Co. Cork</h3>
+              <p>I grew up in Ballydesmond, a small village on the Cork and Kerry border, working in my dad's store from pretty much the moment I could.</p>
+              <p>By 14 I was doing the weekly balance sheet, and over the years handled a bit of everything: managing catering for a local factory, installing lights, and sorting out general IT around the place.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="1">
+            <div class="story-card-photo">
+              <img src="./assets/locations/cork.jpg" alt="View of Cork City from Bell's Field" loading="lazy" />
+              <span class="photo-credit">Wikimedia Commons · CC BY-SA 4.0</span>
+            </div>
+            <div class="story-card-body">
+              <div class="story-kicker">02 · Co. Cork</div>
+              <h3>Cork</h3>
+              <p>Home county growing up in north-west Cork, where I spent over a decade on 40x20 courts and represented Cork in GAA handball across several seasons before heading north for university.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="2">
+            <div class="story-card-photo">
+              <img src="./assets/locations/ul.jpg" alt="The Living Bridge at the University of Limerick" loading="lazy" />
+              <span class="photo-credit">William Murphy · CC BY-SA 2.0</span>
+            </div>
+            <div class="story-card-body">
+              <div class="story-kicker">03 · 2018 - 2022</div>
+              <h3>University of Limerick</h3>
+              <p>Completed my BSc in Computer Systems with First Class Honours (1.1, Q.C.A 3.92/4), served two years as handball society treasurer, and published <a class="inline-link" href="https://www.researchgate.net/publication/366235176_mHealth_use_in_healthcare_facilities_a_review_under_the_People-Policy-Technology_PPT_framework" target="_blank" rel="noopener">mHealth privacy and safety research at HealthInf 2022 &nearr;</a>.</p>
+              <p>While studying I freelanced on Upwork, building shipping automations and custom tools directly for small businesses.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="3">
+            <div class="story-card-photo">
+              <img src="./assets/locations/dublin.jpg" alt="River Liffey and Samuel Beckett Bridge in Dublin" loading="lazy" />
+              <span class="photo-credit">Christian David · CC BY-SA 4.0</span>
+            </div>
+            <div class="story-card-body">
+              <div class="story-kicker">04 · 2022 - 2025</div>
+              <h3>Dublin · AWS CloudWatch</h3>
+              <p>Three and a half years in Dublin on AWS CloudWatch Metric Datastores: my crash course in Tier-0 reliability, high-severity oncall, deep JVM performance work, and leading peers through design docs and mentoring.</p>
+              <p>Earned an ahead-of-cycle promotion to SDE2 and left with a high bar for operational rigor and crisp technical writing.</p>
+            </div>
+          </article>
+
+          <article class="story-card story-card-sydney" data-step="4">
+            <div class="story-card-photo">
+              <img src="./assets/locations/sydney.jpg" alt="Sydney Opera House and Harbour Bridge" loading="lazy" />
+              <span class="photo-credit">DXR · CC BY-SA 4.0</span>
+            </div>
+            <div class="story-card-body">
+              <div class="story-kicker">05 · Now</div>
+              <h3>Sydney, Australia · Adyen</h3>
+              <p>Made the move across the world to Sydney, where I lead Adyen's Australian BECS Direct Debit build and work right at the intersection of distributed backend systems, payments regulation, and agentic AI tooling.</p>
+              <p>Outside of engineering: GAA handball, gym, getting out for a surf, and Japanese and German cars.</p>
+              <div class="interests-row">
+                <span class="chip">GAA Handball</span>
+                <span class="chip">Japanese &amp; German cars</span>
+                <span class="chip">Gym</span>
+                <span class="chip">Surfing</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Dylan Kearney · Sydney, Australia</span>
+      <div class="foot-links">
+        <a href="mailto:dylank09@gmail.com">Email</a>
+        <a href="https://github.com/dylank09" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/dylankcs" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="./CV-Dylan-Kearney.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="backdrop" id="videoBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle" style="font-size:15px;">Project</strong>
+        <button class="icon-btn" id="closeVideo" type="button">ESC</button>
+      </div>
+      <div class="modal-stage" id="modalStage"></div>
+      <div class="modal-foot">
+        <p id="modalDesc"></p>
+        <ul class="modal-facts" id="modalFacts"></ul>
+        <div class="modal-links" id="modalLinks" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-box">
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to section, project, or place..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <script src="./map-data.js"></script>
+  <script src="./knot.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

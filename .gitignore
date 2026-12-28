@@ -1,0 +1,10 @@
+.DS_Store
+/.devin/
+/.pre-court/
+
+# Local design comparisons
+/angles.html
+/sculptures.html
+/assets/player.webp
+/assets/gallery.webp
+/assets/corner.webp

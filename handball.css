@@ -1,0 +1,577 @@
+/* 3D Perspective GAA Handball Alley */
+.hb-intro-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 780px) {
+  .hb-intro-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.hb-about {
+  display: grid;
+  gap: 10px;
+}
+
+.hb-about p,
+.hb-tutorial p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.hb-about .hb-personal {
+  color: var(--text-secondary);
+}
+
+.hb-tutorial {
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+.hb-controls-head, .hb-ach-head, .alley-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hb-controls-head, .hb-ach-head { cursor: pointer; }
+.hb-controls-head::before, .hb-ach-head::before { content: "+"; }
+details[open] > :is(.hb-controls-head, .hb-ach-head)::before { content: "-"; }
+.hb-controls-progress, .hb-ach-sub { margin-left: auto; }
+.alley-caption {
+  padding: 10px 18px;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+.hb-controls-label,
+.hb-controls-progress {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.hb-controls-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hb-controls-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hb-ctrl-card {
+  appearance: none;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease);
+}
+
+.hb-ctrl-card:hover {
+  border-color: var(--border-strong);
+}
+
+.hb-ctrl-card.active {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-elev));
+}
+
+.hb-ctrl-card.done {
+  border-color: color-mix(in srgb, var(--emerald) 48%, var(--border));
+  background: color-mix(in srgb, var(--emerald-dim) 45%, var(--bg-elev));
+}
+
+.hb-ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hb-ctrl-key {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.hb-ctrl-card.done .hb-ctrl-key {
+  color: var(--emerald);
+}
+
+.hb-ctrl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.hb-ctrl-card.active .hb-ctrl-dot {
+  background: var(--accent);
+}
+
+.hb-ctrl-card.done .hb-ctrl-dot {
+  background: var(--emerald);
+}
+
+.hb-ctrl-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.hb-ctrl-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.hb-drill-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hb-drill-bar[hidden] {
+  display: none;
+}
+
+.hb-drill-step {
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: capitalize;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hb-drill-text {
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hb-drill-skip {
+  pointer-events: auto;
+  cursor: pointer;
+  font: 500 11.5px var(--sans);
+  color: var(--muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  transition: color 0.16s, border-color 0.16s;
+}
+
+.hb-drill-skip:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 780px) {
+  .hb-tutorial {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .hb-drill-bar {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    justify-content: space-between;
+    border-radius: 14px;
+  }
+  .hb-drill-text {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+.hb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.hb-links a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding-bottom: 1px;
+  transition: border-color 0.16s, opacity 0.16s;
+}
+
+.hb-links a:hover {
+  border-bottom-color: var(--accent);
+  opacity: 0.85;
+}
+
+.alley-shell {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.alley-bar {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alley-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.alley-pill {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.alley-pill strong {
+  color: var(--text);
+}
+
+.alley-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.alley-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.6;
+  max-height: 620px;
+  min-height: 400px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  cursor: none;
+  touch-action: none;
+}
+
+#handballCanvas,
+#hbCourt {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#handballCanvas {
+  position: relative;
+}
+
+#hbCourt {
+  position: absolute;
+  inset: 0;
+}
+
+.alley-overlay {
+  position: absolute;
+  inset: auto 0 18px 0;
+  display: grid;
+  place-items: center;
+  padding: 0 20px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.alley-overlay .alley-prompt {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: none;
+  padding: 10px 14px 10px 18px;
+  border-radius: 999px;
+  text-align: left;
+  cursor: default;
+}
+
+.alley-overlay .alley-prompt p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.alley-win {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--bg) 52%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  cursor: default;
+  z-index: 4;
+}
+
+.alley-overlay[hidden],
+.alley-win[hidden] {
+  display: none;
+}
+
+.alley-prompt {
+  max-width: 400px;
+  text-align: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 24px 26px;
+  display: grid;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.alley-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.alley-prompt h3 {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.alley-prompt p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.hb-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  gap: 2px;
+}
+
+.hb-mode-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+
+.hb-mode-btn:hover {
+  color: var(--text);
+}
+
+.hb-mode-btn.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+#play.targets .alley-pill { display: none; }
+#play.targets #handballCanvas { cursor: crosshair; }
+#play.targets #hbWin a { display: none; }
+
+#hbTargetHud:not([hidden]) {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 9px 16px;
+  background: #0e1b33ed;
+  color: #d4deee;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px #101d3626;
+  font: 600 13px var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gallery-view #hbTargetHud:not([hidden]) {
+  top: auto;
+  bottom: 14px;
+}
+.gallery-view:has(#hbOverlay:not([hidden])) #hbTargetHud { display: none; }
+#hbTime { color: #ffce46; }
+#hbTime.urgent { color: #ff8e80; }
+#hbPoints { color: white; font-size: 16px; }
+#hbCombo:not([hidden]) { color: #0e1b33; background: #ffce46; border-radius: 6px; padding: 1px 7px; }
+
+@media (max-width: 740px) {
+  .hb-mode-btn { min-height: 34px; padding-inline: 8px; }
+  #hbWin .alley-prompt { padding: 16px; }
+}
+
+.hb-ach-panel {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-subtle) 45%, var(--bg-elev));
+  padding: 16px 18px 18px;
+}
+
+.hb-ach-title {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.hb-ach-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hb-ach-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .hb-ach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.hb-ach-card {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 11px;
+  padding: 10px 11px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  opacity: 0.72;
+  transition: border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease, transform 0.25s var(--ease);
+}
+
+.hb-ach-card.unlocked {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--emerald) 48%, var(--border));
+  background: color-mix(in srgb, var(--emerald-dim) 45%, var(--bg-elev));
+}
+
+.hb-ach-card.just-unlocked {
+  transform: translateY(-2px);
+}
+
+.hb-ach-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hb-ach-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hb-ach-card.unlocked .hb-ach-name {
+  color: var(--emerald);
+}
+
+.hb-ach-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.hb-ach-card.unlocked .hb-ach-dot {
+  background: var(--emerald);
+}
+
+.hb-ach-desc {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.hb-ach-card.unlocked .hb-ach-desc {
+  color: var(--text-secondary);
+}
+
+
+@media (max-width: 740px) {
+  .alley-bar, .alley-stats { gap: 6px; }
+  .alley-bar { padding: 10px; }
+  .alley-pill { padding: 4px; font-size: 10px; }
+  .alley-overlay { padding: 0 10px; bottom: 10px; }
+  .alley-overlay .alley-prompt {
+    padding: 10px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+  .alley-overlay .alley-prompt p { font-size: 12px; }
+  #hbStartBtn { white-space: nowrap; }
+  .hb-drill-bar { width: calc(100% - 20px); border-radius: 14px; }
+}
+

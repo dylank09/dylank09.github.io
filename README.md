@@ -1,7 +1,8 @@
 # Dylan Kearney
 
 [dylank09.github.io](https://dylank09.github.io/) is a static portfolio with a
-rotating WebGL sculpture, a playable GAA handball court and an interactive map.
+woven Celtic knot, a playable GAA handball court and a globe, all drawn in WebGL2
+with no libraries.
 
 ## Run locally
 

@@ -1,0 +1,289 @@
+/* Scroll-driven globe */
+.scrolly-map {
+  display: grid;
+  grid-template-columns: 1.22fr 0.78fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .scrolly-map {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.scrolly-stage-col {
+  position: sticky;
+  top: 78px;
+  z-index: 5;
+}
+
+@media (max-width: 920px) {
+  .scrolly-stage-col {
+    top: 60px;
+  }
+}
+
+.scrolly-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, calc(100vh - 116px), 680px);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 920px) {
+  .scrolly-stage {
+    height: clamp(300px, 43vh, 400px);
+  }
+}
+
+#storyMapCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+#storyMapCanvas.is-ready {
+  opacity: 1;
+}
+
+.scrolly-stage {
+  --halo: rgba(246, 243, 234, 0.85);
+}
+
+[data-theme="dark"] .scrolly-stage {
+  --halo: rgba(6, 9, 14, 0.85);
+}
+
+/* Place names, positioned by map.js */
+.map-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.map-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+  color: var(--text-secondary);
+  text-shadow: 0 0 2px var(--halo), 0 0 4px var(--halo), 0 0 8px var(--halo);
+  will-change: transform;
+}
+
+.map-label.active {
+  font-weight: 640;
+  color: var(--text);
+}
+
+.map-label-sea {
+  font-size: 11.5px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.09em;
+  color: #46606e;
+  text-shadow: none;
+}
+
+[data-theme="dark"] .map-label-sea {
+  color: #6f8da1;
+}
+
+/* Title and figures sit straight on the map, with no boxes */
+.map-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  pointer-events: none;
+  text-shadow: 0 0 3px var(--halo), 0 0 8px var(--halo);
+}
+
+.map-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.map-hud-pill .status-dot {
+  display: none;
+}
+
+.map-hud-coords {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+.map-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.map-jump-pills {
+  pointer-events: auto;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.map-jump {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.map-jump:hover {
+  color: var(--text);
+}
+
+.map-jump:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.map-jump.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+@media (max-width: 640px) {
+  .map-hud-top {
+    top: 11px;
+    left: 14px;
+    right: 14px;
+  }
+  .map-hud-pill {
+    font-size: 13px;
+  }
+  .map-hud-coords {
+    font-size: 11.5px;
+  }
+  .map-hud-bottom {
+    left: 8px;
+    right: 8px;
+    bottom: 9px;
+  }
+  .map-jump {
+    font-size: 11.5px;
+    padding: 5px 9px;
+  }
+}
+
+.scrolly-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 34vh;
+  padding: 6vh 0 18vh;
+}
+
+@media (max-width: 920px) {
+  .scrolly-chapters {
+    gap: 12vh;
+    padding: 8px 0 24px;
+  }
+}
+
+.story-card {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  opacity: 0.56;
+  transform: translateY(6px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-card.active {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.story-card-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.story-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-card-body {
+  padding: 20px 22px 22px;
+  display: grid;
+  gap: 10px;
+}
+
+.story-card-body h3 {
+  font-size: 20px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.story-card-body p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+/* Scroll room for the flight */
+.story-card-sydney {
+  margin-top: 85vh;
+}
+
+@media (max-width: 920px) {
+  .story-card-sydney {
+    margin-top: 34vh;
+  }
+}
+

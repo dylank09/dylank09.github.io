@@ -6,8 +6,7 @@ const getTheme = () => document.documentElement.getAttribute('data-theme') || 'l
 const faviconDataUri = (isDark) => {
   const bg = isDark ? '%230f1219' : '%23f7f6f2';
   const fg = isDark ? '%23f4f5f7' : '%23111318';
-  const ac = isDark ? '%2338bdf8' : '%230369a1';
-  return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='${bg}'/%3E%3Cg transform='translate(-4,0)'%3E%3Crect x='65' y='111' width='60' height='78' rx='30' fill='none' stroke='${fg}' stroke-width='24'/%3E%3Crect x='112' y='48' width='26' height='154' rx='5' fill='${fg}'/%3E%3Cpath d='M176 99L198 99Q204 99 201 104L173 150L202 197Q205 202 199 202L177 202Q173 202 171 198L147 154Q145 150 147 146L171 103Q173 99 176 99Z' fill='${ac}'/%3E%3C/g%3E%3C/svg%3E`;
+  return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='${bg}'/%3E%3Cg transform='translate(-4,0)'%3E%3Crect x='65' y='111' width='60' height='78' rx='30' fill='none' stroke='${fg}' stroke-width='24'/%3E%3Crect x='112' y='48' width='26' height='154' rx='5' fill='${fg}'/%3E%3Cpath d='M176 99L198 99Q204 99 201 104L173 150L202 197Q205 202 199 202L177 202Q173 202 171 198L147 154Q145 150 147 146L171 103Q173 99 176 99Z' fill='${fg}'/%3E%3C/g%3E%3C/svg%3E`;
 };
 
 const applyTheme = (theme) => {

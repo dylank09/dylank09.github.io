@@ -637,6 +637,7 @@ main p { text-wrap: pretty; }
 .build-tracker h3, .build-tracker .build-lead { color: #f4f5f7; }
 .build-tracker p { color: #b4bdca; }
 .build-tracker p + p { margin-top: 12px; }
+.build-tracker p a { color: #f4f5f7; }
 
 .bands {
   display: flex;

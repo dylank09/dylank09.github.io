@@ -24,6 +24,7 @@
   const recordEl = document.getElementById('hbRecord');
   const startBtn = document.getElementById('hbStartBtn');
   const replayBtn = document.getElementById('hbPlayAgain');
+  const practiceBtn = document.getElementById('hbBackPractice');
   const scorePill = document.getElementById('hbScorePill');
   const scoreEl = document.getElementById('hbScore');
   const startCopyEl = document.getElementById('hbStartCopy');
@@ -290,8 +291,8 @@
     };
   }
 
-  // Practice, first-to-five match, or timed target shooting.
-  let mode = 'practice';
+  // Timed target shooting, practice, or a first-to-five match.
+  let mode = 'targets';
   let matchResultTimer;
   let record = Number(localStorage.getItem('dk-handball-targets-v2')) || 0;
   let targets = [];
@@ -432,17 +433,16 @@
     }
   }
 
-  function maybeShowWarmupComplete() {
-    if (mode !== 'practice' || challengePromptShown) return;
-    const ready = completedDrills.size >= DRILLS.length || (drillsSkipped && unlocked.size >= 3);
-    if (!ready) return;
+  // Once a decent rally is over, offer a match.
+  function offerMatch() {
+    if (challengePromptShown || (rally < 5 && completedDrills.size < DRILLS.length)) return;
     challengePromptShown = true;
     setTimeout(() => {
-      if (mode === 'practice' && challengeModal && winOverlay.hidden) {
-        ball.active = false;
-        challengeModal.hidden = false;
-        renderDrills();
+      if (mode !== 'practice' || ball.active) {
+        challengePromptShown = false;
+        return;
       }
+      challengeModal.hidden = false;
     }, 950);
   }
 
@@ -451,7 +451,6 @@
     completedDrills.add(id);
     if (focusedDrillId === id) focusedDrillId = null;
     renderDrills();
-    maybeShowWarmupComplete();
   }
 
   function unlockAchievement(id) {
@@ -467,8 +466,6 @@
 
     if (id === 'low_kill' || id === 'side_bank' || id === 'roof_shot') {
       completeDrill(id);
-    } else {
-      maybeShowWarmupComplete();
     }
   }
 
@@ -487,7 +484,7 @@
   function resetTargets() {
     targets = [{ x: -0.38, y: 0.5, vx: 0, vy: 0, age: 1, turnIn: 0, heading: 0 }];
     points = hits = attempts = streak = bestStreak = clock = 0;
-    goldAt = 5;
+    goldAt = Infinity;
     shot = null;
     timeEl.textContent = '30s';
     timeEl.classList.remove('urgent');
@@ -638,6 +635,7 @@
     targetHud.hidden = !shooting;
     startBtn.textContent = shooting ? 'Start 30s' : 'Serve ball';
     replayBtn.textContent = shooting ? 'Play again' : 'Rematch';
+    practiceBtn.textContent = shooting ? 'Try a real rally' : 'Back to practice';
     activeToast = callout = flash = null;
     impacts.length = 0;
     sparks.length = 0;
@@ -651,6 +649,7 @@
     running = false;
     clickBuffer = 0;
     trail.length = 0;
+    hand.targetY = 0.34;
     aiHand.x = -0.22;
     aiHand.y = 0.36;
     aiHand.z = 0.28;
@@ -677,6 +676,8 @@
     ensureAudio();
     overlay.hidden = true;
     running = true;
+    clock = 0;
+    goldAt = 5;
     deadline = performance.now() + 30000;
   }
 
@@ -1100,7 +1101,7 @@
     statusEl.textContent = 'Practice · click court to keep hunting badges';
   });
   replayBtn.addEventListener('click', () => setMode(mode, true));
-  document.getElementById('hbBackPractice').addEventListener('click', () => setMode('practice', false));
+  practiceBtn.addEventListener('click', () => setMode('practice', false));
   if (drillSkipBtn) {
     drillSkipBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1308,6 +1309,10 @@
 
     if (mode === 'targets') {
       if (running) stepTargets(ts, dt);
+      else if (winOverlay.hidden && !reducedMotion.matches) {
+        clock = 7; // keep a couple of targets drifting until the round starts
+        moveTargets(dt);
+      }
     } else if (ball.active) {
       ball.vy += GRAVITY * dt;
       ball.x += ball.vx * dt;
@@ -1497,6 +1502,8 @@
         }
       }
     }
+
+    if (mode === 'practice' && running && !ball.active) offerMatch();
 
     draw(dt);
     gameFrame = requestAnimationFrame(step);
@@ -2401,8 +2408,7 @@
   }
 
   renderAchievements();
-  renderDrills();
-  updateHud();
+  setMode('targets');
   resizeAlley();
   window.addEventListener('resize', resizeAlley);
   let gameFrame;

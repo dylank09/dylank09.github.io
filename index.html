@@ -305,13 +305,13 @@
         </details>
       </div>
 
-      <div class="alley-shell" id="play">
+      <div class="alley-shell targets" id="play">
         <div class="alley-bar">
           <div class="alley-stats">
             <div class="hb-mode-switch" role="tablist" aria-label="Handball game mode">
-              <button class="hb-mode-btn active" id="hbModePractice" type="button" role="tab" aria-selected="true">Practice</button>
+              <button class="hb-mode-btn active" id="hbModeTargets" type="button" role="tab" aria-selected="true">Targets · 30s</button>
+              <button class="hb-mode-btn" id="hbModePractice" type="button" role="tab" aria-selected="false">Practice</button>
               <button class="hb-mode-btn" id="hbModeMatch" type="button" role="tab" aria-selected="false">vs. AI</button>
-              <button class="hb-mode-btn" id="hbModeTargets" type="button" role="tab" aria-selected="false">Targets · 30s</button>
             </div>
             <span class="alley-pill" id="hbScorePill" hidden><strong id="hbScore">You 0, AI 0</strong></span>
             <span class="alley-pill">Rally: <strong id="hbRally">0</strong> <span style="opacity:0.6;">(Best <span id="hbBest">0</span>)</span></span>
@@ -324,7 +324,7 @@
 
         <div class="alley-stage">
           <canvas id="handballCanvas" aria-label="Playable 3D perspective GAA Handball alley"></canvas>
-          <div id="hbTargetHud" hidden>
+          <div id="hbTargetHud">
             <span id="hbTime">30s</span>
             <strong id="hbPoints">0 pts</strong>
             <span id="hbCombo" hidden>×2</span>
@@ -339,16 +339,16 @@
 
           <div class="alley-overlay" id="hbOverlay">
             <div class="alley-prompt">
-              <p id="hbStartCopy">Move your glove to the ring to return the ball.</p>
-              <button class="btn btn-primary" id="hbStartBtn" type="button">Serve ball</button>
+              <p id="hbStartCopy">Aim just ahead of the targets. Every three hits in a row raises your multiplier.</p>
+              <button class="btn btn-primary" id="hbStartBtn" type="button">Start 30s</button>
             </div>
           </div>
 
           <div class="alley-win" id="hbChallengeModal" hidden>
             <div class="alley-prompt">
-              <div class="alley-kicker">Warmup complete</div>
+              <div class="alley-kicker">Nice rally</div>
               <h3>Want a real game?</h3>
-              <p>You have the shots dialed in. Step into a first-to-5 40x20 match against an AI opponent and try to beat them with kills and angles.</p>
+              <p>You can clearly hit a ball. Play the AI, first to five, and see if you can move it around the court.</p>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
                 <button class="btn btn-primary" id="hbAcceptMatch" type="button">Play vs. AI (First to 5)</button>
                 <button class="btn btn-ghost" id="hbKeepPractice" type="button">Keep practicing</button>
@@ -371,7 +371,7 @@
         </div>
 
         <div class="alley-caption">
-          <span id="hbStatus">Click court to serve</span>
+          <span id="hbStatus">Hit 1 · Bullseye 3 · Gold 5 and 5 more seconds</span>
         </div>
         <details class="hb-ach-panel">
           <summary class="hb-ach-head">

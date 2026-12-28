@@ -63,7 +63,7 @@
       id: 'corner_nick',
       name: 'Corner nick',
       hint: 'Pinch the far left or right front corner',
-      unlock: 'Led BECS Direct Debit AU from design doc to live pilot in ~7 months.'
+      unlock: 'Led BECS Direct Debit AU from design doc to live pilot in ~9 months.'
     },
     {
       id: 'side_bank',

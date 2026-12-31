@@ -130,3 +130,23 @@ const current = new IntersectionObserver((entries) => entries.forEach((entry) =>
   if (link) link.classList.toggle('active', entry.isIntersecting);
 }), { rootMargin: '-38% 0px -61% 0px' });
 document.querySelectorAll('main section').forEach((el) => current.observe(el));
+
+// Dialed demo: plays while it's on screen, tap to pause. Stays still for people who prefer less motion.
+const demo = document.getElementById('dialedDemo');
+const demoVideo = demo.querySelector('video');
+let demoPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const showDemoState = () => {
+  demo.classList.toggle('playing', !demoVideo.paused);
+  demo.setAttribute('aria-label', demoVideo.paused ? 'Play the Dialed demo' : 'Pause the Dialed demo');
+};
+demoVideo.addEventListener('play', showDemoState);
+demoVideo.addEventListener('pause', showDemoState);
+demo.addEventListener('click', () => {
+  demoPaused = !demoVideo.paused;
+  if (demoPaused) demoVideo.pause();
+  else demoVideo.play().catch(() => {});
+});
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) demoVideo.pause();
+  else if (!demoPaused) demoVideo.play().catch(() => {});
+}, { threshold: 0.4 }).observe(demo);

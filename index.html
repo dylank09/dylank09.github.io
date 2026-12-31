@@ -133,9 +133,9 @@
         <article class="case">
           <p class="case-result"><strong>60% fewer</strong> high-severity tickets across 35,000+ hosts</p>
           <div class="case-body">
-            <h3>Replacing bad hosts faster</h3>
+            <h3>Rebuilding host replacement</h3>
             <p class="case-org">AWS CloudWatch</p>
-            <p>When a host went bad in one availability zone, anything else going wrong, like a deployment or a network event, could page the team. The system that replaced bad hosts had become too slow for a fleet that size. I rebuilt it, and health checks went from every 15 minutes to every 2.</p>
+            <p>When a host went bad in one availability zone, anything else going wrong, like a deployment or a network event, could page the team. The system that replaced bad hosts had become too slow for a fleet that size. I rebuilt the main loop, improved the health checks and fixed the slow parts, so it could run every 2 minutes instead of every 15. A lock keeps it to one availability zone at a time.</p>
           </div>
         </article>
         <article class="case">

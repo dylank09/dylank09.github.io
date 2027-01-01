@@ -181,6 +181,7 @@
       </div>
 
       <article class="build build-tracker">
+        <video class="tracker-film" src="./assets/tracker/demo.mp4" poster="./assets/tracker/demo.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="One-minute silent video with captions. It shows the band on my wrist, the app, how the two talk over Bluetooth, how the watch-face format was worked out, and two of my faces on the band."></video>
         <figure class="bands">
           <img src="./assets/tracker/pro.webp" width="212" height="520" alt="Tracker Pro watch face: recovery 80, the time, a heart rate chart and strain 4.2 of 8.6" loading="lazy" />
           <img src="./assets/tracker/minimal.webp" width="212" height="520" alt="Minimal Center watch face: analog hands with recovery and strain along the bottom" loading="lazy" />
@@ -190,7 +191,7 @@
           <h3>Tracker</h3>
           <p class="build-lead">I wanted a band I'd forget I was wearing, with good sensors, no monthly subscription, and my stats laid out exactly how I like them. I couldn't find one. So I bought a Xiaomi Band 10 for about $40 and wrote the app myself.</p>
           <p>The band expects to talk to Xiaomi's app. I extracted its auth key, and Tracker uses that to log in and read heart rate, sleep stages and pulse intervals straight over Bluetooth. The protocol side builds on <a href="https://github.com/Freeyourgadget/Gadgetbridge" target="_blank" rel="noopener">Gadgetbridge</a>, an open-source project that had already worked out how these bands talk. The band wipes each file once the phone confirms it, so Tracker saves to disk before it confirms anything.</p>
-          <p>It turns that into recovery, strain and sleep scores, measured against my own last 30 days. Then I wanted those on my wrist, and the band has no way to add them. So its watch-face format had to be reverse engineered, and now the app draws a fresh face each morning and sends it across in seconds.</p>
+          <p>It turns that into recovery, strain and sleep scores, measured against my own last 30 days. Then I wanted those on my wrist, and the band has no way to add them. So I used AI agents to reverse engineer its watch-face format, and now the app draws a fresh face each morning and sends it across in seconds.</p>
           <p>There is no account and no cloud. My health data stays on my phone.</p>
         </div>
       </article>

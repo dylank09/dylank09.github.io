@@ -155,16 +155,15 @@
         <div class="build-copy">
           <h3>Dialed</h3>
           <p class="build-lead">An Android launcher that makes your smartphone less distracting by turning it into a text-only phone. Open an app you are trying to quit and it asks you why first.</p>
-          <p>I design, build and support it on my own. It has no ads, no tracking and no account, and it sells a one-time upgrade instead of a subscription.</p>
-          <p>More than 2,000 people have installed it. Almost 400 of them use it every day and about 800 every month, so half the people who use it open it daily. It's rated 4.8 on Google Play, and the upgrade has made its first €200.</p>
+          <p>I design, build and support it on my own. No ads, no tracking, no account, and a one-time upgrade instead of a subscription.</p>
+          <p>More than 2,000 people have installed it. Almost 400 of them use it every day and about 800 every month. It's rated 4.8 on Google Play, and the upgrade has made its first €200.</p>
           <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.dkmedia.dialed" target="_blank" rel="noopener">See it on Google Play</a>
         </div>
-        <div class="phones">
-          <img src="./assets/dialed/home.webp" width="600" height="1268" alt="Dialed home screen with the time, three small widgets and five apps listed as text" loading="lazy" />
+        <div class="dialed-media">
+          <video class="dialed-ad" src="./assets/dialed/ad.mp4" poster="./assets/dialed/ad.webp" width="1280" height="720" controls playsinline preload="none" aria-label="30-second Dialed ad, with sound. You only meant to check the time. That was 40 minutes ago."></video>
           <button class="demo" id="dialedDemo" type="button" aria-label="Play the Dialed demo">
             <video src="./assets/dialed/demo.mp4" poster="./assets/dialed/demo.webp" width="720" height="1520" muted loop playsinline preload="none" aria-label="Tapping YouTube in Dialed. It asks why you want to open it: boredom, habit or necessity. Choosing habit starts a timer, and cancelling goes back to the home screen."></video>
           </button>
-          <img src="./assets/dialed/settings.webp" width="600" height="1268" alt="Dialed settings for the app list and swipe gestures" loading="lazy" />
         </div>
       </article>
 
@@ -189,9 +188,9 @@
         </figure>
         <div class="build-copy">
           <h3>Tracker</h3>
-          <p class="build-lead">I wanted a band I'd forget I was wearing, with good sensors, no monthly subscription, and my stats laid out exactly how I like them. I couldn't find one. So I bought a Xiaomi Band 10 for about $40 and wrote the app myself.</p>
-          <p>The band expects to talk to Xiaomi's app. I extracted its auth key, and Tracker uses that to log in and read heart rate, sleep stages and pulse intervals straight over Bluetooth. The protocol side builds on <a href="https://github.com/Freeyourgadget/Gadgetbridge" target="_blank" rel="noopener">Gadgetbridge</a>, an open-source project that had already worked out how these bands talk. The band wipes each file once the phone confirms it, so Tracker saves to disk before it confirms anything.</p>
-          <p>It turns that into recovery, strain and sleep scores, measured against my own last 30 days. Then I wanted those on my wrist, and the band has no way to add them. So I used AI agents to reverse engineer its watch-face format, and now the app draws a fresh face each morning and sends it across in seconds.</p>
+          <p class="build-lead">I wanted a band I'd forget I was wearing, with good sensors, no monthly subscription, and my stats laid out exactly how I like them. I couldn't find one, so I bought a Xiaomi Band 10 for about $40 and wrote the app myself.</p>
+          <p>The band expects to talk to Xiaomi's app. Tracker logs in with the band's auth key instead, and reads heart rate and sleep straight over Bluetooth. That side builds on <a href="https://github.com/Freeyourgadget/Gadgetbridge" target="_blank" rel="noopener">Gadgetbridge</a>, an open-source project that had already worked out how these bands talk.</p>
+          <p>It turns that into recovery, strain and sleep scores, measured against my own last 30 days. The band has no way to show those, so I used AI agents to reverse engineer its watch-face format. Now the app draws a fresh face each morning and sends it across in seconds.</p>
           <p>There is no account and no cloud. My health data stays on my phone.</p>
         </div>
       </article>

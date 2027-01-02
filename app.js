@@ -131,10 +131,9 @@ const current = new IntersectionObserver((entries) => entries.forEach((entry) =>
 }), { rootMargin: '-38% 0px -61% 0px' });
 document.querySelectorAll('main section').forEach((el) => current.observe(el));
 
-// Dialed demo: plays while it's on screen, tap to pause. Stays still for people who prefer less motion.
+// Dialed demo: tap to play or pause. It never starts on its own, so it can't compete with the video above it.
 const demo = document.getElementById('dialedDemo');
 const demoVideo = demo.querySelector('video');
-let demoPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const showDemoState = () => {
   demo.classList.toggle('playing', !demoVideo.paused);
   demo.setAttribute('aria-label', demoVideo.paused ? 'Play the Dialed demo' : 'Pause the Dialed demo');
@@ -142,11 +141,13 @@ const showDemoState = () => {
 demoVideo.addEventListener('play', showDemoState);
 demoVideo.addEventListener('pause', showDemoState);
 demo.addEventListener('click', () => {
-  demoPaused = !demoVideo.paused;
-  if (demoPaused) demoVideo.pause();
-  else demoVideo.play().catch(() => {});
+  if (demoVideo.paused) demoVideo.play().catch(() => {});
+  else demoVideo.pause();
 });
 new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) demoVideo.pause();
-  else if (!demoPaused) demoVideo.play().catch(() => {});
-}, { threshold: 0.4 }).observe(demo);
+}).observe(demo);
+
+// Only one video plays at a time
+const films = document.querySelectorAll('#projects video');
+films.forEach((film) => film.addEventListener('play', () => films.forEach((other) => other !== film && other.pause())));

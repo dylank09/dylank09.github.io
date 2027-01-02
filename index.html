@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dylan Kearney | Software Engineer</title>
-  <meta name="description" content="Dylan Kearney builds payment products, the systems underneath them, and the agents that help ship both. Software engineer at Adyen in Sydney, leading the engineering work on BECS Direct Debit. Previously AWS CloudWatch." />
+  <meta name="description" content="Dylan Kearney works on payments at Adyen, and builds things for himself on the side. Software engineer in Sydney, leading the engineering work on BECS Direct Debit. Previously AWS CloudWatch." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Dylan Kearney | Software Engineer" />
-  <meta property="og:description" content="I build payment products, the systems underneath them, and the agents that help ship both. Adyen in Sydney, previously AWS CloudWatch." />
+  <meta property="og:description" content="I work on payments at Adyen, and build things for myself on the side. Software engineer in Sydney, previously AWS CloudWatch." />
   <link rel="canonical" href="https://dylank09.github.io/" />
   <meta property="og:url" content="https://dylank09.github.io/" />
   <meta property="og:image" content="https://dylank09.github.io/assets/og-card.jpg" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="A woven Celtic trinity knot in blue and gold beside the name Dylan Kearney" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dylan Kearney | Software Engineer" />
-  <meta name="twitter:description" content="I build payment products, the systems underneath them, and the agents that help ship both. Adyen in Sydney, previously AWS CloudWatch." />
+  <meta name="twitter:description" content="I work on payments at Adyen, and build things for myself on the side. Software engineer in Sydney, previously AWS CloudWatch." />
   <meta name="twitter:image" content="https://dylank09.github.io/assets/og-card.jpg" />
   <link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23f7f6f2'/%3E%3Cg transform='translate(-4,0)'%3E%3Crect x='65' y='111' width='60' height='78' rx='30' fill='none' stroke='%23111318' stroke-width='24'/%3E%3Crect x='112' y='48' width='26' height='154' rx='5' fill='%23111318'/%3E%3Cpath d='M176 99L198 99Q204 99 201 104L173 150L202 197Q205 202 199 202L177 202Q173 202 171 198L147 154Q145 150 147 146L171 103Q173 99 176 99Z' fill='%23111318'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
@@ -86,8 +86,8 @@
       <canvas id="knot" tabindex="0" role="img" aria-label="A Celtic trinity knot woven from blue and gold wire. Drag it or use the arrow keys to turn it."></canvas>
       <div class="hero-copy">
         <h1 id="heroName">Dylan<br />Kearney</h1>
-        <p class="hero-role">I build payment products, the systems underneath them, and the agents that help ship both.</p>
-        <p class="hero-now">Software engineer at Adyen in Sydney, leading the engineering work on BECS Direct Debit. Previously AWS CloudWatch.</p>
+        <p class="hero-role">I work on payments at Adyen, and build things for myself on the side.</p>
+        <p class="hero-now">Software engineer in Sydney, leading the engineering work on BECS Direct Debit. Before that I was at AWS, on the CloudWatch team.</p>
         <div class="hero-links">
           <a class="btn btn-primary" href="#work">See the work</a>
           <a class="btn btn-ghost" href="./CV-Dylan-Kearney.pdf" target="_blank" rel="noopener">CV</a>
@@ -151,67 +151,66 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <article class="build build-dialed">
-        <div class="build-copy">
-          <h3>Dialed</h3>
-          <p class="build-lead">An Android launcher that makes your smartphone less distracting by turning it into a text-only phone. Open an app you are trying to quit and it asks you why first.</p>
-          <p>I design, build and support it on my own. No ads, no tracking, no account, and a one-time upgrade instead of a subscription.</p>
-          <p>More than 2,000 people have installed it. Almost 400 of them use it every day and about 800 every month. It's rated 4.8 on Google Play, and the upgrade has made its first €200.</p>
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.dkmedia.dialed" target="_blank" rel="noopener">See it on Google Play</a>
+
+      <article class="project" id="dialed">
+        <h3>Dialed</h3>
+        <p class="project-lead">An Android launcher that makes your smartphone less distracting by turning it into a text-only phone.</p>
+        <div class="project-row">
+          <video src="./assets/dialed/ad.mp4" poster="./assets/dialed/ad.webp" width="1280" height="720" controls playsinline preload="none" aria-label="30-second Dialed ad, with sound. You only meant to check the time. That was 40 minutes ago."></video>
+          <div class="project-copy">
+            <p>Open an app you are trying to quit and it asks you why first.</p>
+            <p>I design, build and support it on my own. No ads, no tracking, no account, and a one-time upgrade instead of a subscription.</p>
+            <p>More than 2,000 people have installed it. Almost 400 of them use it every day and about 800 every month. It's rated 4.8 on Google Play, and the upgrade has made its first €200.</p>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.dkmedia.dialed" target="_blank" rel="noopener">See it on Google Play</a>
+          </div>
         </div>
-        <div class="dialed-media">
-          <video class="dialed-ad" src="./assets/dialed/ad.mp4" poster="./assets/dialed/ad.webp" width="1280" height="720" controls playsinline preload="none" aria-label="30-second Dialed ad, with sound. You only meant to check the time. That was 40 minutes ago."></video>
+        <div class="feedback">
           <button class="demo" id="dialedDemo" type="button" aria-label="Play the Dialed demo">
-            <video src="./assets/dialed/demo.mp4" poster="./assets/dialed/demo.webp" width="720" height="1520" muted loop playsinline preload="none" aria-label="Tapping YouTube in Dialed. It asks why you want to open it: boredom, habit or necessity. Choosing habit starts a timer, and cancelling goes back to the home screen."></video>
-          </button>
+              <video src="./assets/dialed/demo.mp4" poster="./assets/dialed/demo.webp" width="720" height="1520" muted loop playsinline preload="none" aria-label="Tapping YouTube in Dialed. It asks why you want to open it: boredom, habit or necessity. Choosing habit starts a timer, and cancelling goes back to the home screen."></video>
+            </button>
+          <p>Most of what people ask for gets built. One evening in September, someone left a review asking to search by typing on a keyboard, and for it to work sideways on a tablet. I built both that night, and replied two and a half hours later to say the update was out.</p>
+          <figure>
+            <blockquote>I've tried many over the years, but this is designed so tastefully and I find it so intuitive</blockquote>
+            <figcaption>Google Play review, September 2026</figcaption>
+          </figure>
+          <figure>
+            <blockquote>supporting this solo dev is more than worth it</blockquote>
+            <figcaption>Google Play review, updated in November 2026 after I fixed the bugs they found</figcaption>
+          </figure>
         </div>
       </article>
 
-      <div class="feedback">
-        <p>Most of what people ask for gets built. One evening in September, someone left a review asking to search by typing on a keyboard, and for it to work sideways on a tablet. I built both that night, and replied two and a half hours later to say the update was out.</p>
-        <figure>
-          <blockquote>I've tried many over the years, but this is designed so tastefully and I find it so intuitive</blockquote>
-          <figcaption>Google Play review, September 2026</figcaption>
-        </figure>
-        <figure>
-          <blockquote>supporting this solo dev is more than worth it</blockquote>
-          <figcaption>Google Play review, updated in November 2026 after I fixed the bugs they found</figcaption>
-        </figure>
-      </div>
-
-      <article class="build build-tracker">
-        <video class="tracker-film" src="./assets/tracker/demo.mp4" poster="./assets/tracker/demo.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="One-minute silent video with captions. It shows the band on my wrist, the app, how the two talk over Bluetooth, how the watch-face format was worked out, and two of my faces on the band."></video>
-        <figure class="bands">
-          <img src="./assets/tracker/pro.webp" width="212" height="520" alt="Tracker Pro watch face: recovery 80, the time, a heart rate chart and strain 4.2 of 8.6" loading="lazy" />
-          <img src="./assets/tracker/minimal.webp" width="212" height="520" alt="Minimal Center watch face: analog hands with recovery and strain along the bottom" loading="lazy" />
-          <figcaption>Two of my faces, taken from the files the app builds for the band.</figcaption>
-        </figure>
-        <div class="build-copy">
-          <h3>Tracker</h3>
-          <p class="build-lead">I wanted a band I'd forget I was wearing, with good sensors, no monthly subscription, and my stats laid out exactly how I like them. I couldn't find one, so I bought a Xiaomi Band 10 for about $40 and wrote the app myself.</p>
-          <p>The band expects to talk to Xiaomi's app. Tracker logs in with the band's auth key instead, and reads heart rate and sleep straight over Bluetooth. That side builds on <a href="https://github.com/Freeyourgadget/Gadgetbridge" target="_blank" rel="noopener">Gadgetbridge</a>, an open-source project that had already worked out how these bands talk.</p>
-          <p>It turns that into recovery, strain and sleep scores, measured against my own last 30 days. The band has no way to show those, so I used AI agents to reverse engineer its watch-face format. Now the app draws a fresh face each morning and sends it across in seconds.</p>
-          <p>There is no account and no cloud. My health data stays on my phone.</p>
+      <article class="project" id="tracker">
+        <h3>Tracker</h3>
+        <p class="project-lead">My own health app for a $40 fitness band.</p>
+        <div class="project-row">
+          <video src="./assets/tracker/demo.mp4" poster="./assets/tracker/demo.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="One-minute silent video with captions. It shows the band on my wrist, the app, how the two talk over Bluetooth, how the watch-face format was worked out, and two of my faces on the band."></video>
+          <div class="project-copy">
+            <p>I wanted a band I'd forget I was wearing, with no monthly subscription, and my stats laid out exactly how I like them. I couldn't find one, so I bought a Xiaomi Band 10 and wrote the app myself.</p>
+            <p>I extracted the band's auth key, so Tracker can log in and read heart rate and sleep straight over Bluetooth. That side builds on <a href="https://github.com/Freeyourgadget/Gadgetbridge" target="_blank" rel="noopener">Gadgetbridge</a>, an open-source project that had already worked out how these bands talk.</p>
+            <p>It scores my recovery, strain and sleep against my own last 30 days. The band has no way to show those, so I used AI agents to reverse engineer its watch-face format. Now the app draws a fresh face each morning and sends it across.</p>
+            <p>There is no account and no cloud.</p>
+          </div>
         </div>
       </article>
 
-      <article class="build build-herdl">
-        <video src="./assets/herdl/demo.mp4" poster="./assets/herdl/demo.webp" width="1920" height="1200" controls playsinline preload="none" aria-label="Eight-minute walkthrough of Herdl, with me talking through it on camera"></video>
-        <div>
-          <h3>Herdl</h3>
-          <p class="build-lead">My Mac workspace for running several coding agents at once.</p>
-        </div>
-        <div>
-          <p>Each agent gets its own git worktree. I can see which one needs me, read its diff, edit the code beside it and work through my review queue in one window. When I save, Herdl checks the file on disk first, so I never overwrite an edit an agent made a second ago.</p>
-          <p class="build-made">17 JavaScript modules built on Herdr Desktop. The video is an 8-minute walkthrough, with sound.</p>
+      <article class="project" id="herdl">
+        <h3>Herdl</h3>
+        <p class="project-lead">My Mac workspace for running several coding agents at once.</p>
+        <div class="project-row">
+          <video src="./assets/herdl/demo.mp4" poster="./assets/herdl/demo.webp" width="1920" height="1200" controls playsinline preload="none" aria-label="Eight-minute walkthrough of Herdl, with me talking through it on camera"></video>
+          <div class="project-copy">
+            <p>It's really easy to lose touch with the code when agents are writing it, so I built this to stay close to it.</p>
+            <p>Each agent gets its own git worktree. I can see which one needs me, read its diff, edit the code beside it and work through my review queue in one window. When I save, Herdl checks the file on disk first, so I never overwrite an edit an agent made a second ago.</p>
+            <p class="project-note">17 JavaScript modules built on Herdr Desktop. The video is an 8-minute walkthrough, with sound.</p>
+          </div>
         </div>
       </article>
-      <article class="build build-pair">
-        <div>
-          <h3>Agent workflows at Adyen</h3>
-          <p class="build-lead">Repeatable jobs that agents run and engineers can check.</p>
-        </div>
-        <div>
+
+      <article class="project">
+        <h3>Agent workflows at Adyen</h3>
+        <p class="project-lead">Repeatable jobs that agents run and engineers can check.</p>
+        <div class="project-copy project-text">
           <p>One sets up and runs payment acceptance tests, and has to show evidence for each result. Another splits a security audit by payment method, so several colleagues can each take one. The skills and review steps behind them started in my team, and other teams now use them.</p>
         </div>
       </article>

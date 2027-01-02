@@ -151,3 +151,20 @@ new IntersectionObserver(([entry]) => {
 // Only one video plays at a time
 const films = document.querySelectorAll('#projects video');
 films.forEach((film) => film.addEventListener('play', () => films.forEach((other) => other !== film && other.pause())));
+
+// Show a clean thumbnail with one play button. The browser's controls appear once the video starts.
+document.querySelectorAll('.film').forEach((box) => {
+  const film = box.querySelector('video');
+  const play = document.createElement('button');
+  play.type = 'button';
+  play.className = 'film-play';
+  play.setAttribute('aria-label', `Play the ${box.closest('.project').querySelector('h3').textContent} video`);
+  film.controls = false;
+  play.addEventListener('click', () => {
+    film.controls = true;
+    play.remove();
+    film.focus();
+    film.play().catch(() => {});
+  });
+  box.append(play);
+});

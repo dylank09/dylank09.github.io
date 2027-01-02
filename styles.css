@@ -602,7 +602,8 @@ main p { text-wrap: pretty; }
   gap: clamp(28px, 3.6vw, 44px);
   align-items: start;
 }
-.project-row > video {
+.film { position: relative; }
+.film video {
   display: block;
   width: 100%;
   height: auto;
@@ -610,7 +611,33 @@ main p { text-wrap: pretty; }
   background: #0b0d10;
   box-shadow: 0 0 0 1px var(--border-strong);
 }
-.project-row > video:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.film video:focus-visible, .film-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.film-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+}
+.film-play::after {
+  content: '\25B6\FE0E';
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111318;
+  font: 19px/52px var(--sans);
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.16s var(--ease);
+}
+.film-play:hover::after { transform: scale(1.07); }
 .project-copy p { font-size: 16px; line-height: 1.55; color: var(--text-secondary); }
 .project-copy p + p { margin-top: 12px; }
 .project-copy p a { color: var(--text); }
